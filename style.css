@@ -34,7 +34,7 @@ h1 {
     font-size: 22px;
 }
 
-/* --- меню справа --- */
+
 
 #menuButton {
     position: fixed;
@@ -72,3 +72,4 @@ h1 {
 #sideMenu a:hover {
     background: #0f0f0f;
 }
+
