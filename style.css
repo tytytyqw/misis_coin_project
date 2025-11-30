@@ -1,0 +1,74 @@
+body {
+    font-family: system-ui, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0f0f0f;
+    color: #eee;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00e676;
+    font-size: 28px;
+}
+
+.section {
+    background: #1a1a1a;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 0 10px #000;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 255, 140, 0.2);
+}
+
+.section h2 {
+    margin: 0;
+    color: #00e676;
+    font-size: 22px;
+}
+
+/* --- меню справа --- */
+
+#menuButton {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    font-size: 30px;
+    background: transparent;
+    border: none;
+    color: #00e676;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#sideMenu {
+    position: fixed;
+    right: -300px;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    background: #121212;
+    border-left: 2px solid #00e676;
+    transition: 0.4s ease;
+    z-index: 999;
+    padding-top: 60px;
+}
+
+#sideMenu a {
+    display: block;
+    padding: 15px 20px;
+    color: #00e676;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+#sideMenu a:hover {
+    background: #0f0f0f;
+}

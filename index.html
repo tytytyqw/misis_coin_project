@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Crypto Info</title>
+<link rel="stylesheet" href="style.css">
+<script src="menu.js"></script>
+
+<style>
+
+@keyframes glitch {
+    0% { text-shadow: 0 0 18px #00ff99, 2px 0 4px #00ffaa; }
+    20% { text-shadow: 0 0 22px #00ff99, -2px -1px 4px #00ffaa; }
+    40% { text-shadow: 0 0 20px #00ff99, 1px 1px 4px #00ffaa; }
+    60% { text-shadow: 0 0 25px #00ff99, -1px 0 4px #00ffaa; }
+    80% { text-shadow: 0 0 18px #00ff99, 2px -1px 4px #00ffaa; }
+    100% { text-shadow: 0 0 22px #00ff99, -2px 1px 4px #00ffaa; }
+}
+
+
+.top-title {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 60px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #00ff99;
+    text-shadow: 0 0 22px #00ff99, 0 0 32px #00ff99aa;
+    animation: glitch 2.2s infinite;
+    z-index: 1000;
+}
+
+
+.top-line {
+    position: absolute;
+    top: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 2px;
+    background: #00ff99;
+    box-shadow: 0 0 14px #00ff99aa;
+    z-index: 999;
+}
+
+
+.top-buttons {
+    position: absolute;
+    top: 180px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+}
+
+.top-buttons a {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 22px 50px;
+    min-width: 260px;
+    height: 75px;
+
+    border: 2px solid #00ff99;
+    border-radius: 18px;
+
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+
+    font-size: 28px;
+    font-weight: 500;
+
+    color: transparent; /* скрываем основной текст */
+    text-decoration: none;
+
+    transition: 0.25s;
+    overflow: hidden;
+}
+
+.top-buttons a::before {
+    content: attr(data-text);
+    position: absolute;
+    color: #00ff99;
+    font-size: 28px;
+    text-shadow: 0 0 8px #00ff99;
+}
+
+.top-buttons a::after {
+    content: attr(data-text);
+    position: absolute;
+    color: rgba(85,255,204,0.7);
+    transform: translate(1px, 1px);
+    opacity: 0.7;
+}
+
+
+.top-buttons a:hover {
+    background: rgba(0,255,153,0.12);
+    box-shadow: 0 0 26px #00ff99aa;
+    transform: translateY(-4px);
+}
+
+canvas#matrix {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+
+#menuButton {
+    position: fixed;
+    right: 25px;
+    top: 25px;
+    font-size: 30px;
+    background: none;
+    border: 2px solid #00ff99;
+    color: #00ff99;
+    padding: 6px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+#sideMenu {
+    position: fixed;
+    right: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    box-shadow: -4px 0 14px #00ff9980;
+    transition: 0.4s;
+    padding-top: 80px;
+    z-index: 1000;
+}
+
+#sideMenu a {
+    display: block;
+    padding: 18px 25px;
+    color: #00ff99;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#sideMenu a:hover {
+    background: rgba(0,255,153,0.15);
+}
+
+.footer-sign {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    color: #00ff99;
+    font-size: 22px;
+    font-family: "Courier New", monospace;
+    opacity: 0.9;
+    text-shadow: 0 0 12px #00ff99;
+    letter-spacing: 1px;
+    z-index: 1000;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<script src="matrix.js"></script>
+
+<button id="menuButton" onclick="toggleMenu()">☰</button>
+
+<div id="sideMenu">
+    <a href="index.html">Главная</a>
+    <a href="crypto.html">Криптовалюта</a>
+    <a href="stocks.html">Ценные бумаги</a>
+    <a href="buy.html">Покупка монеты</a>
+    <a href="earn.html">Заработок</a>
+</div>
+
+<div class="top-title">CRYPTO INFO</div>
+<div class="top-line"></div>
+
+<div class="top-buttons">
+    <a href="crypto.html" data-text="Криптовалюта"></a>
+    <a href="stocks.html" data-text="Ценные бумаги"></a>
+    <a href="buy.html" data-text="Покупка монеты"></a>
+    <a href="earn.html" data-text="Заработок"></a>
+</div>
+
+<div class="footer-sign">by Kondratenko team</div>
+
+</body>
+</html>
